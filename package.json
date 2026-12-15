@@ -10,6 +10,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+	  "@storyblok/api-client": "^1.0.0",
 	  "@storyblok/react": "^8.1.1",
     "escape-html": "^1.0.3",
 	  "next": "^16.5.1",
