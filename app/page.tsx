@@ -1,6 +1,7 @@
-import {StoryblokStory} from "@storyblok/react/rsc";
+import {StoryblokPreview} from "@storyblok/react/rsc";
 import Image from "next/image";
-import {fetchHomeStory} from "@/app/storyblok/storyblok";
+import {fetchHomeStory, StoryblokBlock} from "@/app/storyblok/storyblok";
+import {renderHomeContent} from "@/app/storyblok/actions/renderHomeContent";
 import styles from "./page.module.css";
 
 export const revalidate = 60;
@@ -55,7 +56,9 @@ export default async function Home() {
 					<h2 className={styles.projectsHeading}>
 						Projects
 					</h2>
-					<StoryblokStory story={homeStory}/>
+					{process.env.VERCEL_ENV === "production"
+						? <StoryblokBlock block={homeStory.content}/>
+						: <StoryblokPreview story={homeStory} renderContent={renderHomeContent}/>}
 				</section>
 			</main>
 		</div>

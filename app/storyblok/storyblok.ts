@@ -1,25 +1,36 @@
-import {apiPlugin, type ISbStoryData, storyblokInit} from "@storyblok/react/rsc";
+import {createApiClient} from "@storyblok/api-client";
+import {defineStoryblokBlocks} from "@storyblok/react";
 import ExternalLinkBlok from "@/app/storyblok/ExternalLinkBlok";
 import HomeBlok from "@/app/storyblok/HomeBlok";
 import ProjectBlok from "@/app/storyblok/ProjectBlok";
-import type {HomeBlokData} from "@/app/storyblok/types";
 
-const getStoryblokApi = storyblokInit({
-	accessToken: process.env.STORYBLOK_ACCESS_TOKEN,
-	use: [apiPlugin],
-	apiOptions: {
-		region: "eu",
-	},
+const apiClient = createApiClient({
+	accessToken: process.env.STORYBLOK_ACCESS_TOKEN ?? "",
+	region: "eu",
+});
+
+export const {StoryblokBlock} = defineStoryblokBlocks(() => ({
 	components: {
 		home: HomeBlok,
 		project: ProjectBlok,
 		external_link: ExternalLinkBlok,
 	},
-});
+}));
 
 const contentVersion = process.env.VERCEL_ENV === "production" ? "published" : "draft";
 
-export async function fetchHomeStory(): Promise<ISbStoryData<HomeBlokData>> {
-	const {data} = await getStoryblokApi().get("cdn/stories/home", {version: contentVersion});
+export async function fetchHomeStory() {
+	const {data, error} = await apiClient.stories.get("home", {
+		query: {version: contentVersion},
+	});
+
+	if (error) {
+		throw error;
+	}
+
+	if (!data) {
+		throw new Error("Storyblok returned no home story.");
+	}
+
 	return data.story;
 }
