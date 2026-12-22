@@ -3,19 +3,6 @@
 A personal site for Alexander Berlind, with the wedding invitation and RSVP site
 for Malin & Alexander as a subsection.
 
-## Routes
-
-| Path                     | Content                            | Language |
-|--------------------------|------------------------------------|----------|
-| `/`                      | Personal presentation and projects | English  |
-| `/wedding`               | Wedding info and RSVP form         | Swedish  |
-| `/wedding/accommodation` | Accommodation options              | Swedish  |
-| `/wedding/schedule`      | Schedule for the day               | Swedish  |
-| `/wedding/presents`      | Gift list                          | Swedish  |
-
-The old bare paths (`/accommodation`, `/schedule`, `/presents`) are not
-redirected and now return 404.
-
 ## Structure
 
 All wedding code is self-contained under `app/wedding/**` — pages, components
